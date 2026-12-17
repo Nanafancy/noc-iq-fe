@@ -9,7 +9,7 @@ export interface FormatSlaAmountOptions {
  */
 export function formatSlaAmount(
   value: number | null | undefined,
-  options: FormatSlaAmountOptions = {},
+  options: FormatSlaAmountOptions = {}
 ): string {
   const {
     unit = 'USDC',

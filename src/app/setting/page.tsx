@@ -196,61 +196,63 @@ export default function SettingsPage() {
           </SkeletonStatus>
         ) : (
           <>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-            Session
-          </p>
-          <p className="mt-2 text-xl font-semibold text-slate-900">
-            {currentUser ? 'Authenticated' : 'Not signed in'}
-          </p>
-          <p className="mt-1 text-sm text-slate-500">
-            {currentUser?.email ?? 'Load or create an operator account'}
-          </p>
-        </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Session
+              </p>
+              <p className="mt-2 text-xl font-semibold text-slate-900">
+                {currentUser ? 'Authenticated' : 'Not signed in'}
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                {currentUser?.email ?? 'Load or create an operator account'}
+              </p>
+            </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-            Wallet
-          </p>
-          <p className="mt-2 text-xl font-semibold text-slate-900">
-            {walletAddress ? 'Connected' : 'Not linked'}
-          </p>
-          <p className="mt-1 truncate text-sm text-slate-500">
-            {walletAddress || 'Create or link a wallet to continue'}
-          </p>
-        </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Wallet
+              </p>
+              <p className="mt-2 text-xl font-semibold text-slate-900">
+                {walletAddress ? 'Connected' : 'Not linked'}
+              </p>
+              <p className="mt-1 truncate text-sm text-slate-500">
+                {walletAddress || 'Create or link a wallet to continue'}
+              </p>
+            </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-            Readiness
-          </p>
-          <p className={`mt-2 text-xl font-semibold ${walletReadinessTone}`}>
-            {walletReadinessLabel}
-          </p>
-          <p className="mt-1 text-sm text-slate-500">
-            {walletStatus
-              ? `${walletStatus.funded ? 'Funded' : 'Unfunded'} • ${
-                  walletStatus.trustline_ready
-                    ? 'Trustline ready'
-                    : 'Trustline missing'
-                }`
-              : 'Load wallet details to inspect readiness'}
-          </p>
-        </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Readiness
+              </p>
+              <p
+                className={`mt-2 text-xl font-semibold ${walletReadinessTone}`}
+              >
+                {walletReadinessLabel}
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                {walletStatus
+                  ? `${walletStatus.funded ? 'Funded' : 'Unfunded'} • ${
+                      walletStatus.trustline_ready
+                        ? 'Trustline ready'
+                        : 'Trustline missing'
+                    }`
+                  : 'Load wallet details to inspect readiness'}
+              </p>
+            </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-            Balances
-          </p>
-          <p className="mt-2 text-xl font-semibold text-slate-900">
-            {walletAssetCount}
-          </p>
-          <p className="mt-1 text-sm text-slate-500">
-            {walletAssetCount > 0
-              ? 'Tracked assets loaded'
-              : 'No balance data loaded yet'}
-          </p>
-        </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Balances
+              </p>
+              <p className="mt-2 text-xl font-semibold text-slate-900">
+                {walletAssetCount}
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                {walletAssetCount > 0
+                  ? 'Tracked assets loaded'
+                  : 'No balance data loaded yet'}
+              </p>
+            </div>
           </>
         )}
       </div>
@@ -451,7 +453,9 @@ export default function SettingsPage() {
                   <div className="h-4 w-1/2 animate-pulse rounded bg-slate-200" />
                   <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200" />
                   <div className="h-4 w-1/3 animate-pulse rounded bg-slate-200" />
-                  <p className="pt-1 text-slate-500">Checking wallet readiness…</p>
+                  <p className="pt-1 text-slate-500">
+                    Checking wallet readiness…
+                  </p>
                 </div>
               ) : walletStatusError ? (
                 <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">

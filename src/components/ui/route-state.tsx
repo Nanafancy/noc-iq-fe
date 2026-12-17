@@ -104,14 +104,17 @@ function ActionButton({
 export function RouteLoadingState({
   title,
   description,
-}: Pick<BaseRouteStateProps, 'title' | 'description'>) {
+  icon,
+}: Pick<BaseRouteStateProps, 'title' | 'description' | 'icon'>) {
   return (
     <RouteStateContainer
       title={title}
       description={description}
       className="border-slate-200"
       icon={
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700" />
+        icon ?? (
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700" />
+        )
       }
     >
       <div className="mt-4">

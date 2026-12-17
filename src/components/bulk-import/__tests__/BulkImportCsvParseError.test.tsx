@@ -18,7 +18,7 @@ describe('BulkImportView CSV parse error path', () => {
     const malformedCsv = new File(
       ['service_id,start_time,end_time\nonly-one-column'],
       'malformed.csv',
-      { type: 'text/csv' },
+      { type: 'text/csv' }
     );
 
     await user.upload(input, malformedCsv);
@@ -34,13 +34,15 @@ describe('BulkImportView CSV parse error path', () => {
         'service_id,start_time,end_time\nsvc-1,2026-01-10T10:00:00Z,2026-01-10T11:00:00Z',
       ],
       'valid.csv',
-      { type: 'text/csv' },
+      { type: 'text/csv' }
     );
 
     await user.upload(input, validCsv);
 
     await waitFor(() => {
-      expect(screen.queryByText(/Column count mismatch/i)).not.toBeInTheDocument();
+      expect(
+        screen.queryByText(/Column count mismatch/i)
+      ).not.toBeInTheDocument();
     });
     expect(screen.getByRole('button', { name: 'Upload File' })).toBeEnabled();
   });

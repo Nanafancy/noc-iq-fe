@@ -6,10 +6,18 @@ import NewOutagePage from '@/app/outages/new/page';
 
 const mockCreate = vi.fn();
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock('@/services/outages', () => ({ createOutage: (...args: unknown[]) => mockCreate(...args) }));
+vi.mock('@/services/outages', () => ({
+  createOutage: (...args: unknown[]) => mockCreate(...args),
+}));
 vi.mock('@/lib/drafts', async () => {
-  const actual = await vi.importActual<any>('@/lib/drafts');
-  return { ...actual, loadDraft: () => null, useAutoSaveDraft: vi.fn(), clearDraft: vi.fn() };
+  const actual =
+    await vi.importActual<typeof import('@/lib/drafts')>('@/lib/drafts');
+  return {
+    ...actual,
+    loadDraft: () => null,
+    useAutoSaveDraft: vi.fn(),
+    clearDraft: vi.fn(),
+  };
 });
 
 describe('New outage form loading state', () => {
@@ -17,10 +25,16 @@ describe('New outage form loading state', () => {
     mockCreate.mockImplementation(() => new Promise(() => {}));
     render(<NewOutagePage />);
 
-    fireEvent.change(screen.getByPlaceholderText('e.g. Lagos Node 1'), { target: { value: 'Site A' } });
-    fireEvent.change(screen.getByPlaceholderText('Describe the outage…'), { target: { value: 'Down' } });
+    fireEvent.change(screen.getByPlaceholderText('e.g. Lagos Node 1'), {
+      target: { value: 'Site A' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Describe the outage…'), {
+      target: { value: 'Down' },
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Create Outage' }));
 
-    expect(await screen.findByRole('button', { name: 'Creating…' })).toBeDisabled();
+    expect(
+      await screen.findByRole('button', { name: 'Creating…' })
+    ).toBeDisabled();
   });
 });

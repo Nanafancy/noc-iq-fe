@@ -51,10 +51,10 @@ vi.mock('@/services/paymentService', () => ({
 }));
 
 vi.mock('@/hooks/useUrlSync', () => ({
-  useUrlSync: (defaults: any) => {
+  useUrlSync: (defaults: Record<string, string>) => {
     const [state, setState] = React.useState(defaults);
-    const setUrlState = (patch: any) =>
-      setState((prev: any) => ({ ...prev, ...patch }));
+    const setUrlState = (patch: Partial<Record<string, string>>) =>
+      setState((prev: Record<string, string>) => ({ ...prev, ...patch }));
     return [state, setUrlState];
   },
 }));
@@ -126,6 +126,9 @@ describe('PaymentsView & PaymentTransactionsView (#477, #478)', () => {
     // Find links to Stellar Expert
     const links = screen.getAllByLabelText('View on Stellar Expert');
     expect(links.length).toBeGreaterThan(0);
-    expect(links[0]).toHaveAttribute('href', expect.stringContaining('https://stellar.expert/explorer/testnet/tx/'));
+    expect(links[0]).toHaveAttribute(
+      'href',
+      expect.stringContaining('https://stellar.expert/explorer/testnet/tx/')
+    );
   });
 });

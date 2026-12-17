@@ -7,11 +7,20 @@ import NewOutagePage from '@/app/outages/new/page';
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@/services/outages', () => ({ createOutage: vi.fn() }));
 vi.mock('@/lib/drafts', async () => {
-  const actual = await vi.importActual<any>('@/lib/drafts');
-  return { ...actual, loadDraft: () => null, useAutoSaveDraft: vi.fn(), clearDraft: vi.fn() };
+  const actual =
+    await vi.importActual<typeof import('@/lib/drafts')>('@/lib/drafts');
+  return {
+    ...actual,
+    loadDraft: () => null,
+    useAutoSaveDraft: vi.fn(),
+    clearDraft: vi.fn(),
+  };
 });
 vi.mock('@/hooks/useRaceConditionGuard', () => ({
-  useRaceConditionGuard: () => ({ execute: async (fn: any) => fn(), isPending: false }),
+  useRaceConditionGuard: () => ({
+    execute: async (fn: () => unknown) => fn(),
+    isPending: false,
+  }),
 }));
 
 describe('New outage form heading structure', () => {

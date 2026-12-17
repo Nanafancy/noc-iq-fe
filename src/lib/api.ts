@@ -29,7 +29,9 @@ export function clearTokens(): void {
 const API_BASE_URL = env.API_BASE_URL;
 
 if (!process.env.NEXT_PUBLIC_API_BASE_URL) {
-  console.warn('[API] NEXT_PUBLIC_API_BASE_URL is not set — API calls will fail. Check your .env.local file.');
+  console.warn(
+    '[API] NEXT_PUBLIC_API_BASE_URL is not set — API calls will fail. Check your .env.local file.'
+  );
 }
 
 export const api = axios.create({

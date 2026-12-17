@@ -145,18 +145,27 @@ describe('normalizePaymentHistoryEntry', () => {
   it('uses fallbackPaymentId when id, payment_id, and paymentId are all absent', () => {
     // normalizePaymentHistoryEntry uses record.id as paymentId when payment_id is missing,
     // so the fallback only applies when neither field is present in the raw record.
-    const result = normalizePaymentHistoryEntry({ status: 'pending' }, 'fallback-id');
+    const result = normalizePaymentHistoryEntry(
+      { status: 'pending' },
+      'fallback-id'
+    );
     expect(result.paymentId).toBe('fallback-id');
   });
 
   it('prefers record.id as paymentId when payment_id is absent', () => {
-    const result = normalizePaymentHistoryEntry({ id: 'h2', status: 'pending' }, 'fallback-id');
+    const result = normalizePaymentHistoryEntry(
+      { id: 'h2', status: 'pending' },
+      'fallback-id'
+    );
     // record.payment_id ?? record.paymentId ?? record.id — so id is used before fallback
     expect(result.paymentId).toBe('h2');
   });
 
   it('defaults eventType to status_change when missing', () => {
-    const result = normalizePaymentHistoryEntry({ id: 'h3', status: 'pending' });
+    const result = normalizePaymentHistoryEntry({
+      id: 'h3',
+      status: 'pending',
+    });
     expect(result.eventType).toBe('status_change');
   });
 });
@@ -240,12 +249,26 @@ describe('fetchPaymentHistory', () => {
     mockGet.mockResolvedValueOnce({
       data: {
         transactions: [
-          { id: 'h1', payment_id: 'pay-1', status: 'confirmed', timestamp: '2024-06-02T00:00:00Z' },
-          { id: 'h2', payment_id: 'pay-1', status: 'pending', timestamp: '2024-06-01T00:00:00Z' },
+          {
+            id: 'h1',
+            payment_id: 'pay-1',
+            status: 'confirmed',
+            timestamp: '2024-06-02T00:00:00Z',
+          },
+          {
+            id: 'h2',
+            payment_id: 'pay-1',
+            status: 'pending',
+            timestamp: '2024-06-01T00:00:00Z',
+          },
         ],
       },
     });
-    const result = await fetchPaymentHistory({ id: 'pay-1', outageId: null, transactionHash: null });
+    const result = await fetchPaymentHistory({
+      id: 'pay-1',
+      outageId: null,
+      transactionHash: null,
+    });
     expect(result).toHaveLength(2);
     // Sorted descending by timestamp
     expect(result[0].status).toBe('confirmed');
@@ -254,14 +277,22 @@ describe('fetchPaymentHistory', () => {
 
   it('returns empty array when no history entries match', async () => {
     mockGet.mockResolvedValueOnce({ data: { transactions: [] } });
-    const result = await fetchPaymentHistory({ id: 'pay-1', outageId: null, transactionHash: null });
+    const result = await fetchPaymentHistory({
+      id: 'pay-1',
+      outageId: null,
+      transactionHash: null,
+    });
     expect(result).toEqual([]);
   });
 
   it('throws on API error', async () => {
     mockGet.mockRejectedValueOnce(makeAxiosError(500, 'Server error'));
     await expect(
-      fetchPaymentHistory({ id: 'pay-1', outageId: null, transactionHash: null })
+      fetchPaymentHistory({
+        id: 'pay-1',
+        outageId: null,
+        transactionHash: null,
+      })
     ).rejects.toThrow();
   });
 });
@@ -272,7 +303,9 @@ describe('fetchPaymentHistory', () => {
 
 describe('retryPayment', () => {
   it('returns normalized payment on success', async () => {
-    mockPost.mockResolvedValueOnce({ data: { ...rawPayment, status: 'pending' } });
+    mockPost.mockResolvedValueOnce({
+      data: { ...rawPayment, status: 'pending' },
+    });
     const result = await retryPayment('pay-1');
     expect(result.status).toBe('pending');
   });
@@ -285,7 +318,9 @@ describe('retryPayment', () => {
 
 describe('reconcilePayment', () => {
   it('returns normalized payment on success', async () => {
-    mockPost.mockResolvedValueOnce({ data: { ...rawPayment, reconciliation_status: 'matched' } });
+    mockPost.mockResolvedValueOnce({
+      data: { ...rawPayment, reconciliation_status: 'matched' },
+    });
     const result = await reconcilePayment('pay-1');
     expect(result.reconciliationStatus).toBe('matched');
   });

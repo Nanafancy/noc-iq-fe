@@ -516,89 +516,51 @@ is_valid = hmac.compare_digest(signature, hash)`;
                   </div>
                   <div className="flex shrink-0 gap-2">
                     <button
+                      type="button"
                       onClick={() =>
                         setSelectedWebhook(
                           selectedWebhook?.id === wh.id ? null : wh
                         )
                       }
-                      className="rounded border px-2 py-1 text-xs text-gray-600 hover:bg-gray-50"
+                      aria-label={`${selectedWebhook?.id === wh.id ? 'Hide deliveries' : 'View deliveries'} for ${wh.url}`}
+                      aria-expanded={selectedWebhook?.id === wh.id}
+                      className="rounded border px-2 py-1 text-xs text-gray-600 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     >
                       {selectedWebhook?.id === wh.id
                         ? 'Hide deliveries'
                         : 'Deliveries'}
                     </button>
                     <button
+                      type="button"
                       onClick={() => openEdit(wh)}
-                      className="rounded border px-2 py-1 text-xs text-gray-600 hover:bg-gray-50"
+                      aria-label={`Edit webhook ${wh.url}`}
+                      className="rounded border px-2 py-1 text-xs text-gray-600 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     >
                       Edit
                     </button>
                     <button
+                      type="button"
                       onClick={() =>
                         setRotatingWebhookId(
                           rotatingWebhookId === wh.id ? null : wh.id
                         )
                       }
-                      className="rounded border border-amber-200 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50"
+                      aria-label={`Rotate secret for ${wh.url}`}
+                      className="rounded border border-amber-200 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                     >
                       Rotate Secret
                     </button>
                     <button
+                      type="button"
                       onClick={() => deleteMutation.mutate(wh.id)}
                       disabled={deleteMutation.isPending}
-                      className="rounded border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50 disabled:opacity-40"
+                      aria-label={`Delete webhook ${wh.url}`}
+                      className="rounded border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     >
                       Delete
                     </button>
                   </div>
                 </div>
-                <div className="flex shrink-0 gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedWebhook(
-                        selectedWebhook?.id === wh.id ? null : wh
-                      )
-                    }
-                    aria-label={`${selectedWebhook?.id === wh.id ? 'Hide deliveries' : 'View deliveries'} for ${wh.url}`}
-                    aria-expanded={selectedWebhook?.id === wh.id}
-                    className="rounded border px-2 py-1 text-xs text-gray-600 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  >
-                    {selectedWebhook?.id === wh.id
-                      ? 'Hide deliveries'
-                      : 'Deliveries'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openEdit(wh)}
-                    aria-label={`Edit webhook ${wh.url}`}
-                    className="rounded border px-2 py-1 text-xs text-gray-600 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setRotatingWebhookId(
-                        rotatingWebhookId === wh.id ? null : wh.id
-                      )
-                    }
-                    aria-label={`Rotate secret for ${wh.url}`}
-                    className="rounded border border-amber-200 px-2 py-1 text-xs text-amber-700 hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                  >
-                    Rotate Secret
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => deleteMutation.mutate(wh.id)}
-                    disabled={deleteMutation.isPending}
-                    aria-label={`Delete webhook ${wh.url}`}
-                    className="rounded border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
 
                 {selectedWebhook?.id === wh.id && (
                   <div className="mt-4 border-t pt-4">
@@ -669,32 +631,11 @@ is_valid = hmac.compare_digest(signature, hash)`;
                                       HTTP {d.response_code}
                                     </span>
                                   )}
-                                </div>
-                                <div className="flex items-center gap-2">
                                   <span className="text-gray-400">
                                     {formatTimestamp(d.created_at)}
                                   </span>
-                                )}
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <span className="text-gray-400">
-                                  {formatTimestamp(d.created_at)}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setInspectedDelivery(
-                                      inspectedDelivery?.id === d.id ? null : d
-                                    )
-                                  }
-                                  aria-label={`${inspectedDelivery?.id === d.id ? 'Hide payload' : 'View payload'} for delivery ${d.event}`}
-                                  className="rounded border border-gray-200 px-2 py-0.5 text-gray-600 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                                >
-                                  {inspectedDelivery?.id === d.id
-                                    ? 'Hide Payload'
-                                    : 'View Payload'}
-                                </button>
-                                {d.status === 'failed' && (
+                                </div>
+                                <div className="flex items-center gap-2">
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -704,9 +645,11 @@ is_valid = hmac.compare_digest(signature, hash)`;
                                           : d
                                       )
                                     }
-                                    disabled={retryMutation.isPending}
-                                    aria-label={`Retry delivery ${d.event}`}
-                                    className="rounded border border-blue-200 px-2 py-0.5 text-blue-600 hover:bg-blue-50 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                    aria-label={`${inspectedDelivery?.id === d.id ? 'Hide payload' : 'View payload'} for delivery ${d.event}`}
+                                    aria-expanded={
+                                      inspectedDelivery?.id === d.id
+                                    }
+                                    className="rounded border border-gray-200 px-2 py-0.5 text-gray-600 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                                   >
                                     {inspectedDelivery?.id === d.id
                                       ? 'Hide Payload'
@@ -714,6 +657,7 @@ is_valid = hmac.compare_digest(signature, hash)`;
                                   </button>
                                   {d.status === 'failed' && (
                                     <button
+                                      type="button"
                                       onClick={() =>
                                         retryMutation.mutate({
                                           webhookId: String(wh.id),
@@ -721,7 +665,8 @@ is_valid = hmac.compare_digest(signature, hash)`;
                                         })
                                       }
                                       disabled={retryMutation.isPending}
-                                      className="rounded border border-blue-200 px-2 py-0.5 text-blue-600 hover:bg-blue-50 disabled:opacity-40"
+                                      aria-label={`Retry delivery ${d.event}`}
+                                      className="rounded border border-blue-200 px-2 py-0.5 text-blue-600 hover:bg-blue-50 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                                     >
                                       Retry
                                     </button>

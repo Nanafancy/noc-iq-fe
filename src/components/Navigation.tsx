@@ -53,7 +53,9 @@ const Navigation = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setCollapsed(getInitialCollapsedState(window.innerWidth, readCollapsedPreference()));
+    setCollapsed(
+      getInitialCollapsedState(window.innerWidth, readCollapsedPreference())
+    );
   }, []);
 
   useEffect(() => {
@@ -80,6 +82,15 @@ const Navigation = () => {
     setCollapsed((prev) => {
       writeCollapsedPreference(!prev);
       return !prev;
+    });
+  }, []);
+
+  // Follow the link normally, then expand the nav again so the destination
+  // page starts with a usable header instead of a collapsed sliver.
+  const handleNavLinkClick = useCallback(() => {
+    setCollapsed((prev) => {
+      if (prev) writeCollapsedPreference(false);
+      return false;
     });
   }, []);
 

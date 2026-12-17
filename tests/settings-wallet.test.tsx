@@ -187,11 +187,25 @@ describe('SettingsPage', () => {
     let rejectWallet!: (err: Error) => void;
     let rejectStatus!: (err: Error) => void;
     mockGet
-      .mockImplementationOnce(() => new Promise((_, rej) => { rejectWallet = rej; }))
-      .mockImplementationOnce(() => new Promise((_, rej) => { rejectStatus = rej; }));
+      .mockImplementationOnce(
+        () =>
+          new Promise((_, rej) => {
+            rejectWallet = rej;
+          })
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise((_, rej) => {
+            rejectStatus = rej;
+          })
+      );
 
-    fireEvent.click(screen.getByRole('button', { name: /load wallet details/i }));
-    expect(screen.getAllByText('Loading wallet details…').length).toBeGreaterThan(0);
+    fireEvent.click(
+      screen.getByRole('button', { name: /load wallet details/i })
+    );
+    expect(
+      screen.getAllByText('Loading wallet details…').length
+    ).toBeGreaterThan(0);
     expect(screen.getByText('Checking wallet readiness…')).toBeInTheDocument();
 
     await act(async () => {
@@ -199,8 +213,12 @@ describe('SettingsPage', () => {
       rejectStatus(new Error('Status fetch failed'));
     });
 
-    expect(await screen.findByText('Unable to load wallet details.')).toBeInTheDocument();
-    expect(screen.getByText('Wallet status is unavailable.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Unable to load wallet details.')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Wallet status is unavailable.')
+    ).toBeInTheDocument();
     const retryButtons = screen.getAllByRole('button', { name: 'Retry' });
     expect(retryButtons.length).toBeGreaterThan(0);
   });
@@ -221,7 +239,12 @@ describe('SettingsPage', () => {
     fireEvent.change(screen.getByPlaceholderText('User ID'), {
       target: { value: 'u1' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /refresh wallet status/i }));
-    expect(mockToast).toHaveBeenCalledWith('Wallet status refreshed.', 'success');
+    fireEvent.click(
+      screen.getByRole('button', { name: /refresh wallet status/i })
+    );
+    expect(mockToast).toHaveBeenCalledWith(
+      'Wallet status refreshed.',
+      'success'
+    );
   });
 });

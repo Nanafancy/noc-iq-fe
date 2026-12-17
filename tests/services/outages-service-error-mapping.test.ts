@@ -71,7 +71,9 @@ beforeEach(() => {
 
 describe('outages service — success response mapping', () => {
   it('listOutages returns items array from paginated response', async () => {
-    mockGet.mockResolvedValueOnce({ data: { items: [sampleOutage], total: 1, page: 1, page_size: 10 } });
+    mockGet.mockResolvedValueOnce({
+      data: { items: [sampleOutage], total: 1, page: 1, page_size: 10 },
+    });
     const result = await listOutages();
     expect(result).toEqual([sampleOutage]);
   });
@@ -90,7 +92,12 @@ describe('outages service — success response mapping', () => {
   });
 
   it('createOutage returns the created outage', async () => {
-    const payload = { site_name: 'DC-1', severity: 'high' as const, start_time: '2024-01-01T00:00:00Z', description: '' };
+    const payload = {
+      site_name: 'DC-1',
+      severity: 'high' as const,
+      start_time: '2024-01-01T00:00:00Z',
+      description: '',
+    };
     mockPost.mockResolvedValueOnce({ data: sampleOutage });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const result = await createOutage(payload as any);
@@ -98,7 +105,9 @@ describe('outages service — success response mapping', () => {
   });
 
   it('updateOutage returns the updated outage', async () => {
-    mockPut.mockResolvedValueOnce({ data: { ...sampleOutage, severity: 'critical' } });
+    mockPut.mockResolvedValueOnce({
+      data: { ...sampleOutage, severity: 'critical' },
+    });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const result = await updateOutage('o1', { severity: 'critical' as any });
     expect(result.severity).toBe('critical');
@@ -119,7 +128,9 @@ describe('outages service — success response mapping', () => {
   });
 
   it('batchAcknowledgeOutages returns counts', async () => {
-    mockPost.mockResolvedValueOnce({ data: { success_count: 2, failure_count: 0 } });
+    mockPost.mockResolvedValueOnce({
+      data: { success_count: 2, failure_count: 0 },
+    });
     const result = await batchAcknowledgeOutages(['o1', 'o2']);
     expect(result.success_count).toBe(2);
     expect(result.failure_count).toBe(0);
@@ -158,7 +169,9 @@ describe('outages service — API error mapping', () => {
   });
 
   it('updateOutage throws when id is empty', async () => {
-    await expect(updateOutage('', {})).rejects.toThrow('Outage ID is required.');
+    await expect(updateOutage('', {})).rejects.toThrow(
+      'Outage ID is required.'
+    );
     expect(mockPut).not.toHaveBeenCalled();
   });
 
@@ -169,7 +182,9 @@ describe('outages service — API error mapping', () => {
 
   it('resolveOutage throws when id is empty', async () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await expect(resolveOutage('', {} as any)).rejects.toThrow('Outage ID is required.');
+    await expect(resolveOutage('', {} as any)).rejects.toThrow(
+      'Outage ID is required.'
+    );
     expect(mockPost).not.toHaveBeenCalled();
   });
 
@@ -188,17 +203,23 @@ describe('outages service — API error mapping', () => {
   });
 
   it('batchAcknowledgeOutages throws when ids array is empty', async () => {
-    await expect(batchAcknowledgeOutages([])).rejects.toThrow('At least one outage ID is required.');
+    await expect(batchAcknowledgeOutages([])).rejects.toThrow(
+      'At least one outage ID is required.'
+    );
     expect(mockPost).not.toHaveBeenCalled();
   });
 
   it('batchResolveOutages throws when ids array is empty', async () => {
-    await expect(batchResolveOutages([])).rejects.toThrow('At least one outage ID is required.');
+    await expect(batchResolveOutages([])).rejects.toThrow(
+      'At least one outage ID is required.'
+    );
     expect(mockPost).not.toHaveBeenCalled();
   });
 
   it('batchRecalculateSLA throws when ids array is empty', async () => {
-    await expect(batchRecalculateSLA([])).rejects.toThrow('At least one outage ID is required.');
+    await expect(batchRecalculateSLA([])).rejects.toThrow(
+      'At least one outage ID is required.'
+    );
     expect(mockPost).not.toHaveBeenCalled();
   });
 });
@@ -221,12 +242,16 @@ describe('outages service — non-Axios error fallback', () => {
   it('createOutage falls back to a generic message for unknown throws', async () => {
     mockPost.mockRejectedValueOnce('totally unexpected');
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await expect(createOutage({} as any)).rejects.toThrow('Failed to create outage.');
+    await expect(createOutage({} as any)).rejects.toThrow(
+      'Failed to create outage.'
+    );
   });
 
   it('deleteOutage falls back to a generic message for unknown throws', async () => {
     // A non-Error, non-Axios value like a plain string uses the fallback message
     mockDelete.mockRejectedValueOnce('totally unexpected');
-    await expect(deleteOutage('o1')).rejects.toThrow('Failed to delete outage.');
+    await expect(deleteOutage('o1')).rejects.toThrow(
+      'Failed to delete outage.'
+    );
   });
 });

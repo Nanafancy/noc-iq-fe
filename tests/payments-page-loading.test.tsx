@@ -6,7 +6,8 @@ import { describe, expect, it, vi } from 'vitest';
 import PaymentPage from '@/app/payments/page';
 
 vi.mock('@/hooks/useUrlSync', () => ({
-  useUrlSync: (defaults: Record<string, string>) => [defaults, vi.fn()] as const,
+  useUrlSync: (defaults: Record<string, string>) =>
+    [defaults, vi.fn()] as const,
 }));
 vi.mock('@/lib/explorer', () => ({
   explorerLink: () => null,
@@ -18,13 +19,19 @@ vi.mock('@/services/paymentService', () => ({
 
 describe('Payments page loading state', () => {
   it('renders loading skeleton rows while payments are pending', () => {
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
     const { container } = render(
       <QueryClientProvider client={client}>
         <PaymentPage />
       </QueryClientProvider>
     );
-    expect(screen.getByRole('heading', { level: 1, name: 'Payments' })).toBeInTheDocument();
-    expect(container.querySelectorAll('.animate-pulse').length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Payments' })
+    ).toBeInTheDocument();
+    expect(container.querySelectorAll('.animate-pulse').length).toBeGreaterThan(
+      0
+    );
   });
 });

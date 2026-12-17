@@ -11,11 +11,11 @@ describe('DeliveryHistoryDrawer empty state', () => {
         deliveries={[]}
         webhookUrl="https://example.com/hooks/empty"
         onClose={vi.fn()}
-      />,
+      />
     );
 
     expect(
-      screen.getByText('No dispatches recorded for this endpoint yet.'),
+      screen.getByText('No dispatches recorded for this endpoint yet.')
     ).toBeInTheDocument();
     expect(screen.queryAllByTestId('delivery-log-row')).toHaveLength(0);
     expect(screen.getByTestId('delivery-log-list')).toBeEmptyDOMElement();
