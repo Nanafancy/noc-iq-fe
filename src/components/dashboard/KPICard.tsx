@@ -48,7 +48,9 @@ const KPICard: React.FC<KPICardProps> = ({
       <RouteLoadingState
         title={title}
         description={`Loading ${title} metrics`}
-        icon={<div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700" />}
+        icon={
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700" />
+        }
       />
     );
   }

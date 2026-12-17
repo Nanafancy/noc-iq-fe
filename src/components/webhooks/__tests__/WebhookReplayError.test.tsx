@@ -33,7 +33,7 @@ describe('Webhook replay error handling', () => {
         webhookUrl="https://example.com/hooks/noc"
         onClose={vi.fn()}
         onResend={onResend}
-      />,
+      />
     );
 
     await user.click(screen.getByTestId('delivery-log-toggle'));
@@ -41,7 +41,7 @@ describe('Webhook replay error handling', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('delivery-resend-error')).toHaveTextContent(
-        'Network timeout during replay',
+        'Network timeout during replay'
       );
     });
   });
@@ -57,7 +57,7 @@ describe('Webhook replay error handling', () => {
         deliveries={[FAILED_DELIVERY]}
         webhookUrl="https://example.com/hooks/noc"
         onReplayBatch={onReplayBatch}
-      />,
+      />
     );
 
     await user.click(screen.getByTestId('dead-letter-select'));

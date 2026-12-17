@@ -7,6 +7,7 @@ import SlaConfigPage from '@/app/config/page';
 vi.mock('@/lib/api', () => ({
   api: { get: () => new Promise(() => {}), put: vi.fn() },
 }));
+vi.mock('@/components/ui/toast', () => ({ useToast: () => vi.fn() }));
 
 describe('SLA config loading state', () => {
   it('shows loading state while config is pending', () => {

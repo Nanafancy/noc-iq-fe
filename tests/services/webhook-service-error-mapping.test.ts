@@ -79,7 +79,10 @@ describe('webhook service — success response mapping', () => {
 
   it('createWebhook returns the created webhook', async () => {
     mockPost.mockResolvedValueOnce({ data: sampleWebhook });
-    const result = await createWebhook({ url: 'https://example.com/hook', events: ['outage.created'] });
+    const result = await createWebhook({
+      url: 'https://example.com/hook',
+      events: ['outage.created'],
+    });
     expect(result.id).toBe('wh-1');
     expect(result.active).toBe(true);
   });
@@ -98,7 +101,14 @@ describe('webhook service — success response mapping', () => {
 
   it('fetchWebhookDeliveries returns deliveries array', async () => {
     const deliveries = [
-      { id: 'd1', webhook_id: 'wh-1', event: 'outage.created', status: 'success', response_code: 200, created_at: '2024-01-01T00:00:00Z' },
+      {
+        id: 'd1',
+        webhook_id: 'wh-1',
+        event: 'outage.created',
+        status: 'success',
+        response_code: 200,
+        created_at: '2024-01-01T00:00:00Z',
+      },
     ];
     mockGet.mockResolvedValueOnce({ data: deliveries });
     const result = await fetchWebhookDeliveries('wh-1');
@@ -107,7 +117,9 @@ describe('webhook service — success response mapping', () => {
   });
 
   it('testWebhookConnection returns statusCode and latencyMs', async () => {
-    mockPost.mockResolvedValueOnce({ data: { status_code: 200, latency_ms: 42 } });
+    mockPost.mockResolvedValueOnce({
+      data: { status_code: 200, latency_ms: 42 },
+    });
     const result = await testWebhookConnection('https://example.com/hook');
     expect(result.statusCode).toBe(200);
     expect(result.latencyMs).toBe(42);
@@ -116,7 +128,9 @@ describe('webhook service — success response mapping', () => {
   it('rotateWebhookSecret returns updated webhook with secret preview', async () => {
     const rotated = { ...sampleWebhook, secret_preview: 'whsec_...ab12' };
     mockPost.mockResolvedValueOnce({ data: rotated });
-    const result = await rotateWebhookSecret('wh-1', { grace_period_hours: 24 });
+    const result = await rotateWebhookSecret('wh-1', {
+      grace_period_hours: 24,
+    });
     expect(result.secret_preview).toBe('whsec_...ab12');
   });
 });
@@ -152,7 +166,9 @@ describe('webhook service — API error mapping', () => {
 
   it('updateWebhook throws on 404 not found', async () => {
     mockPatch.mockRejectedValueOnce(makeAxiosError(404, 'Webhook not found'));
-    await expect(updateWebhook('missing-id', { active: false })).rejects.toThrow();
+    await expect(
+      updateWebhook('missing-id', { active: false })
+    ).rejects.toThrow();
   });
 
   it('deleteWebhook throws on 404', async () => {
@@ -166,18 +182,26 @@ describe('webhook service — API error mapping', () => {
   });
 
   it('retryDelivery throws on 400', async () => {
-    mockPost.mockRejectedValueOnce(makeAxiosError(400, 'Cannot retry succeeded delivery'));
+    mockPost.mockRejectedValueOnce(
+      makeAxiosError(400, 'Cannot retry succeeded delivery')
+    );
     await expect(retryDelivery('wh-1', 'd1')).rejects.toThrow();
   });
 
   it('testWebhookConnection throws on 502', async () => {
     mockPost.mockRejectedValueOnce(makeAxiosError(502, 'Bad gateway'));
-    await expect(testWebhookConnection('https://example.com/hook')).rejects.toThrow();
+    await expect(
+      testWebhookConnection('https://example.com/hook')
+    ).rejects.toThrow();
   });
 
   it('rotateWebhookSecret throws on 409 conflict', async () => {
-    mockPost.mockRejectedValueOnce(makeAxiosError(409, 'Rotation already in progress'));
-    await expect(rotateWebhookSecret('wh-1', { grace_period_hours: 24 })).rejects.toThrow();
+    mockPost.mockRejectedValueOnce(
+      makeAxiosError(409, 'Rotation already in progress')
+    );
+    await expect(
+      rotateWebhookSecret('wh-1', { grace_period_hours: 24 })
+    ).rejects.toThrow();
   });
 });
 

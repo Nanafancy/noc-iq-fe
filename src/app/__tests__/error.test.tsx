@@ -8,8 +8,12 @@ describe('GlobalError (app/error.tsx)', () => {
   it('renders error message and invokes reset on Try again', async () => {
     const user = userEvent.setup();
     const reset = vi.fn();
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const consoleGroupSpy = vi.spyOn(console, 'group').mockImplementation(() => {});
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    const consoleGroupSpy = vi
+      .spyOn(console, 'group')
+      .mockImplementation(() => {});
     const consoleGroupEndSpy = vi
       .spyOn(console, 'groupEnd')
       .mockImplementation(() => {});
@@ -28,8 +32,12 @@ describe('GlobalError (app/error.tsx)', () => {
   });
 
   it('falls back to default description when error message is empty', () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const consoleGroupSpy = vi.spyOn(console, 'group').mockImplementation(() => {});
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    const consoleGroupSpy = vi
+      .spyOn(console, 'group')
+      .mockImplementation(() => {});
     const consoleGroupEndSpy = vi
       .spyOn(console, 'groupEnd')
       .mockImplementation(() => {});
@@ -37,7 +45,7 @@ describe('GlobalError (app/error.tsx)', () => {
     render(<GlobalError error={new Error('')} reset={vi.fn()} />);
 
     expect(
-      screen.getByText('An unexpected error occurred while loading this page.'),
+      screen.getByText('An unexpected error occurred while loading this page.')
     ).toBeInTheDocument();
 
     consoleErrorSpy.mockRestore();

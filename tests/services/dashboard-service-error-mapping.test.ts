@@ -39,8 +39,20 @@ const kpiPayload = {
 };
 
 const trendPayload = [
-  { date: '2024-01-01', total_outages: 10, violations: 2, rewards: 50, penalties: 20 },
-  { date: '2024-01-02', total_outages: 0, violations: 0, rewards: 0, penalties: 0 },
+  {
+    date: '2024-01-01',
+    total_outages: 10,
+    violations: 2,
+    rewards: 50,
+    penalties: 20,
+  },
+  {
+    date: '2024-01-02',
+    total_outages: 0,
+    violations: 0,
+    rewards: 0,
+    penalties: 0,
+  },
 ];
 
 beforeEach(() => {
@@ -93,7 +105,9 @@ describe('fetchDashboardMetrics — success response mapping', () => {
 
   it('returns 0% compliance when total_outages is 0', async () => {
     mockGet
-      .mockResolvedValueOnce({ data: { ...kpiPayload, total_outages: 0, total_violations: 0 } })
+      .mockResolvedValueOnce({
+        data: { ...kpiPayload, total_outages: 0, total_violations: 0 },
+      })
       .mockResolvedValueOnce({ data: [] });
 
     const result = await fetchDashboardMetrics();
@@ -103,9 +117,17 @@ describe('fetchDashboardMetrics — success response mapping', () => {
   });
 
   it('returns 0% compliance for a trend point with 0 total_outages', async () => {
-    mockGet
-      .mockResolvedValueOnce({ data: kpiPayload })
-      .mockResolvedValueOnce({ data: [{ date: '2024-01-02', total_outages: 0, violations: 0, rewards: 0, penalties: 0 }] });
+    mockGet.mockResolvedValueOnce({ data: kpiPayload }).mockResolvedValueOnce({
+      data: [
+        {
+          date: '2024-01-02',
+          total_outages: 0,
+          violations: 0,
+          rewards: 0,
+          penalties: 0,
+        },
+      ],
+    });
 
     const result = await fetchDashboardMetrics();
 
@@ -117,12 +139,20 @@ describe('fetchDashboardMetrics — success response mapping', () => {
       .mockResolvedValueOnce({ data: kpiPayload })
       .mockResolvedValueOnce({ data: trendPayload });
 
-    await fetchDashboardMetrics({ date_from: '2024-01-01', date_to: '2024-01-31', severity: 'high' });
+    await fetchDashboardMetrics({
+      date_from: '2024-01-01',
+      date_to: '2024-01-31',
+      severity: 'high',
+    });
 
     expect(mockGet).toHaveBeenCalledWith(
       '/sla/analytics/dashboard',
       expect.objectContaining({
-        params: expect.objectContaining({ date_from: '2024-01-01', date_to: '2024-01-31', severity: 'high' }),
+        params: expect.objectContaining({
+          date_from: '2024-01-01',
+          date_to: '2024-01-31',
+          severity: 'high',
+        }),
       })
     );
   });
@@ -135,14 +165,18 @@ describe('fetchDashboardMetrics — success response mapping', () => {
     await fetchDashboardMetrics({ date_from: '', severity: undefined });
 
     // Empty string and undefined should be filtered out
-    const callParams = mockGet.mock.calls[0][1] as { params: Record<string, unknown> };
+    const callParams = mockGet.mock.calls[0][1] as {
+      params: Record<string, unknown>;
+    };
     expect(callParams.params).not.toHaveProperty('date_from');
     expect(callParams.params).not.toHaveProperty('severity');
   });
 
   it('clamps compliantOutages to 0 when violations exceed total_outages', async () => {
     mockGet
-      .mockResolvedValueOnce({ data: { ...kpiPayload, total_outages: 5, total_violations: 10 } })
+      .mockResolvedValueOnce({
+        data: { ...kpiPayload, total_outages: 5, total_violations: 10 },
+      })
       .mockResolvedValueOnce({ data: [] });
 
     const result = await fetchDashboardMetrics();
@@ -202,6 +236,8 @@ describe('fetchDashboardMetrics — non-Axios error fallback', () => {
 
   it('propagates timeout errors', async () => {
     mockGet.mockRejectedValueOnce(new Error('timeout of 15000ms exceeded'));
-    await expect(fetchDashboardMetrics()).rejects.toThrow('timeout of 15000ms exceeded');
+    await expect(fetchDashboardMetrics()).rejects.toThrow(
+      'timeout of 15000ms exceeded'
+    );
   });
 });

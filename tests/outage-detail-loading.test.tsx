@@ -11,10 +11,18 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/hooks/useOutageRealtime', () => ({ announce: vi.fn() }));
 vi.mock('@/hooks/useSession', () => ({ useSession: () => ({ user: null }) }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => vi.fn() }));
-vi.mock('@/components/outages/SLADisputesPanel', () => ({ SLADisputesPanel: () => null }));
-vi.mock('@/components/outages/PostMortemUploader', () => ({ PostMortemUploader: () => null }));
-vi.mock('@/components/outages/OutageDurationCounter', () => ({ OutageDurationCounter: () => null }));
-vi.mock('@/features/outages/components/ResolveOutageModal', () => ({ ResolveOutageModal: () => null }));
+vi.mock('@/components/outages/SLADisputesPanel', () => ({
+  SLADisputesPanel: () => null,
+}));
+vi.mock('@/components/outages/PostMortemUploader', () => ({
+  PostMortemUploader: () => null,
+}));
+vi.mock('@/components/outages/OutageDurationCounter', () => ({
+  OutageDurationCounter: () => null,
+}));
+vi.mock('@/features/outages/components/ResolveOutageModal', () => ({
+  ResolveOutageModal: () => null,
+}));
 
 vi.mock('@/services/outages', () => ({
   getOutage: () => new Promise(() => {}),

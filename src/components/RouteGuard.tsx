@@ -62,7 +62,8 @@ export default function RouteGuard({
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center">
         <p className="text-lg font-semibold text-slate-800">Sign in required</p>
         <p className="max-w-md text-sm text-slate-500">
-          Your session has expired or you are not signed in. Please sign in to continue.
+          Your session has expired or you are not signed in. Please sign in to
+          continue.
         </p>
         <Link
           href="/login"

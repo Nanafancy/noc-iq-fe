@@ -53,7 +53,9 @@ const Navigation = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setCollapsed(getInitialCollapsedState(window.innerWidth, readCollapsedPreference()));
+    setCollapsed(
+      getInitialCollapsedState(window.innerWidth, readCollapsedPreference())
+    );
   }, []);
 
   useEffect(() => {
@@ -81,6 +83,12 @@ const Navigation = () => {
       writeCollapsedPreference(!prev);
       return !prev;
     });
+  }, []);
+
+  // Follow the link normally, then collapse the nav again (mobile keyboard
+  // users otherwise lose the page content behind the expanded header).
+  const handleNavLinkClick = useCallback(() => {
+    setCollapsed(true);
   }, []);
 
   const getLinkClass = (path: string) => {

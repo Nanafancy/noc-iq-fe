@@ -31,7 +31,9 @@ function renderWithQuery(ui: React.ReactElement) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
-  return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={client}>{ui}</QueryClientProvider>
+  );
 }
 
 describe('PaymentsView empty state', () => {
@@ -40,13 +42,20 @@ describe('PaymentsView empty state', () => {
   });
 
   it('shows empty state when backend returns no records', async () => {
-    mockFetchPayments.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 20 });
+    mockFetchPayments.mockResolvedValue({
+      items: [],
+      total: 0,
+      page: 1,
+      page_size: 20,
+    });
 
     renderWithQuery(<PaymentsView />);
 
     expect(await screen.findByText('No payments found')).toBeInTheDocument();
     expect(
-      screen.getByText('As soon as payments are processed, they will appear here.')
+      screen.getByText(
+        'As soon as payments are processed, they will appear here.'
+      )
     ).toBeInTheDocument();
   });
 });

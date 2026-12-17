@@ -21,7 +21,7 @@ function renderNavigation() {
           <Navigation />
         </ToastProvider>
       </SessionProvider>
-    </AccessibilityProvider>,
+    </AccessibilityProvider>
   );
 }
 
@@ -80,19 +80,19 @@ describe('Navigation active link state and mobile keyboard close', () => {
     const toggle = screen.getByTestId('nav-collapse-toggle');
     expect(screen.getByTestId('primary-navigation-links')).toHaveAttribute(
       'data-collapsed',
-      'true',
+      'true'
     );
 
     await user.click(toggle);
     expect(screen.getByTestId('primary-navigation-links')).toHaveAttribute(
       'data-collapsed',
-      'false',
+      'false'
     );
 
     await user.keyboard('{Escape}');
     expect(screen.getByTestId('primary-navigation-links')).toHaveAttribute(
       'data-collapsed',
-      'true',
+      'true'
     );
     expect(toggle).toHaveFocus();
   });
@@ -110,13 +110,13 @@ describe('Navigation active link state and mobile keyboard close', () => {
     await user.click(screen.getByTestId('nav-collapse-toggle'));
     expect(screen.getByTestId('primary-navigation-links')).toHaveAttribute(
       'data-collapsed',
-      'false',
+      'false'
     );
 
     await user.click(screen.getByRole('link', { name: 'Outages' }));
     expect(screen.getByTestId('primary-navigation-links')).toHaveAttribute(
       'data-collapsed',
-      'true',
+      'true'
     );
   });
 });

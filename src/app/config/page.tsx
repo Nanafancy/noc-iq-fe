@@ -128,9 +128,9 @@ export default function SlaConfigPage() {
   const firstBoundError = Object.values(boundErrors)[0];
   const isFormDirty = Boolean(
     editingConfig &&
-      (formData.threshold_minutes !== editingConfig.threshold_minutes ||
-        formData.penalty_per_minute !== editingConfig.penalty_per_minute ||
-        formData.reward_base !== editingConfig.reward_base),
+    (formData.threshold_minutes !== editingConfig.threshold_minutes ||
+      formData.penalty_per_minute !== editingConfig.penalty_per_minute ||
+      formData.reward_base !== editingConfig.reward_base)
   );
   const saveDisabledReason = isSaving
     ? 'Saving changes…'

@@ -72,7 +72,7 @@ export default function DeliveryHistoryDrawer({
       await onResend(delivery);
     } catch (error) {
       setResendError(
-        error instanceof Error ? error.message : 'Failed to re-send payload',
+        error instanceof Error ? error.message : 'Failed to re-send payload'
       );
     } finally {
       setResendingId(null);

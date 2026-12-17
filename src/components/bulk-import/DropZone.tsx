@@ -24,19 +24,19 @@ export const ACCEPTED_EXTENSIONS = ['.csv', '.json'] as const;
 
 /** Hard ceiling for a single import file (configurable via NEXT_PUBLIC_BULK_IMPORT_MAX_FILE_SIZE_MB). */
 const configuredMaxMb = Number(
-  process.env.NEXT_PUBLIC_BULK_IMPORT_MAX_FILE_SIZE_MB,
+  process.env.NEXT_PUBLIC_BULK_IMPORT_MAX_FILE_SIZE_MB
 );
 export const MAX_FILE_SIZE_MB =
-  Number.isFinite(configuredMaxMb) && configuredMaxMb > 0 ? configuredMaxMb : 10;
+  Number.isFinite(configuredMaxMb) && configuredMaxMb > 0
+    ? configuredMaxMb
+    : 10;
 export const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 const ACCEPTED_MIME_TYPES = ['text/csv', 'application/json'] as const;
 
 // ─── Domain types ────────────────────────────────────────────────────────────
 
-export type ImportFileCheck =
-  | { ok: true }
-  | { ok: false; message: string };
+export type ImportFileCheck = { ok: true } | { ok: false; message: string };
 
 export interface DropZoneProps {
   /** Receives the file once it passed validation. */
@@ -74,7 +74,7 @@ function isAcceptedFile(file: File): boolean {
  */
 export function validateImportFile(
   file: File,
-  maxFileSizeMb: number = MAX_FILE_SIZE_MB,
+  maxFileSizeMb: number = MAX_FILE_SIZE_MB
 ): ImportFileCheck {
   if (!isAcceptedFile(file)) {
     return {
@@ -319,13 +319,12 @@ export function DropZone({
           'peer-focus-visible:ring-blue-500'
         )}
       >
-        Drag and drop or{' '}
-        <span className="text-blue-600 underline">browse</span>
+        Drag and drop or <span className="text-blue-600 underline">browse</span>
       </label>
 
       <p className="mt-1 text-xs text-gray-400">
-        Accepted formats: {ACCEPTED_EXTENSIONS.join(', ')} (max{' '}
-        {maxFileSizeMb}MB)
+        Accepted formats: {ACCEPTED_EXTENSIONS.join(', ')} (max {maxFileSizeMb}
+        MB)
       </p>
     </div>
   );
