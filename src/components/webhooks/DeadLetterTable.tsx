@@ -191,7 +191,7 @@ export default function DeadLetterTable({
                   checked={allSelected}
                   onChange={toggleAll}
                   data-testid="dead-letter-select-all"
-                  className="h-4 w-4 rounded border-slate-300"
+                  className="h-4 w-4 rounded border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 />
               </th>
               {['Event', 'Endpoint', 'Error', 'Retries', 'Last attempt'].map(
@@ -237,7 +237,7 @@ export default function DeadLetterTable({
                       checked={selected.has(item.id)}
                       onChange={() => toggleOne(item.id)}
                       data-testid="dead-letter-select"
-                      className="h-4 w-4 rounded border-slate-300"
+                      className="h-4 w-4 rounded border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                     />
                   </td>
                   <td className="px-4 py-2 font-mono text-xs text-slate-800">
