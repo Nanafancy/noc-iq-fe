@@ -1,5 +1,6 @@
 import React from 'react';
 import type { KPIConfidence } from '@/services/analytics';
+import { SkeletonMetricCard, SkeletonStatus } from '@/components/ui/skeleton';
 
 import { RouteLoadingState } from '@/components/ui/route-state';
 import MetricDefinitionTip from './MetricDefinitionTip';

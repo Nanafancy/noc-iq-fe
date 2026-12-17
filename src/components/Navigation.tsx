@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
@@ -50,6 +50,7 @@ const Navigation = () => {
   // A stored preference wins; the viewport only decides on a first visit.
   // (closes #676)
   const [collapsed, setCollapsed] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setCollapsed(getInitialCollapsedState(window.innerWidth, readCollapsedPreference()));
@@ -101,6 +102,7 @@ const Navigation = () => {
     >
       <div className="flex items-center gap-2">
         <button
+          ref={toggleRef}
           type="button"
           onClick={toggleCollapsed}
           aria-expanded={!collapsed}
@@ -142,6 +144,7 @@ const Navigation = () => {
             <Link
               key={link.href}
               href={link.href}
+              onClick={handleNavLinkClick}
               className={getLinkClass(link.href)}
               aria-current={pathname === link.href ? 'page' : undefined}
             >
@@ -153,6 +156,7 @@ const Navigation = () => {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={handleNavLinkClick}
                 className={getLinkClass(link.href)}
                 aria-current={pathname === link.href ? 'page' : undefined}
               >
