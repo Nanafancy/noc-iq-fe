@@ -126,7 +126,17 @@ export default function OutagesPageClient({ data, onRefresh }: Props) {
     queryFn: fetchOutageQueue,
     enabled: data === undefined,
   });
-  const rawRows = (data ?? outageResponse ?? []) as any[];
+  const rawRows = (data ?? outageResponse ?? []) as unknown as Array<{
+    id?: unknown;
+    title?: unknown;
+    site_name?: unknown;
+    severity?: unknown;
+    status?: unknown;
+    createdAt?: unknown;
+    detected_at?: unknown;
+    assigned_to?: unknown;
+    sla_status?: unknown;
+  }>;
   const outageRows: (Outage & {
     site_name?: string;
     detected_at?: string;

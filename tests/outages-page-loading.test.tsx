@@ -31,6 +31,10 @@ vi.mock('@tanstack/react-query', () => ({
 describe('Outages list loading state', () => {
   it('renders loading status while outages are pending', () => {
     render(<OutagesPageClient />);
-    expect(screen.getByRole('status')).toHaveTextContent('Loading outages…');
+    const loadingStatus = screen
+      .getAllByRole('status')
+      .find((el) => /Loading outages/.test(el.textContent ?? ''));
+    expect(loadingStatus).toBeDefined();
+    expect(loadingStatus).toHaveTextContent('Loading outages…');
   });
 });

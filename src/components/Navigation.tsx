@@ -85,13 +85,10 @@ const Navigation = () => {
     });
   }, []);
 
-  // Follow the link normally, then expand the nav again so the destination
-  // page starts with a usable header instead of a collapsed sliver.
+  // Follow the link normally, then collapse the nav again (mobile keyboard
+  // users otherwise lose the page content behind the expanded header).
   const handleNavLinkClick = useCallback(() => {
-    setCollapsed((prev) => {
-      if (prev) writeCollapsedPreference(false);
-      return false;
-    });
+    setCollapsed(true);
   }, []);
 
   const getLinkClass = (path: string) => {
